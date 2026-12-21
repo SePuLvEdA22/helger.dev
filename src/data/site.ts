@@ -42,7 +42,7 @@ export type Project = {
   codeUrl: string;
   demoUrl?: string;
   image?: string; // captura 1280x800 en /public/projects/
-  gallery?: Shot[]; // capturas del destacado (la primera va en grande)
+  gallery?: Shot[]; // si hay varias capturas (la primera es la portada)
   status?: string;
   caseStudy?: CaseStudy; // si existe, se genera su página
 };
@@ -147,6 +147,10 @@ export const projects: Project[] = [
 
 // Página propia si la tiene; si no, su tarjeta en la portada
 export const projectHref = (p: Project) => (p.caseStudy ? `/proyectos/${p.slug}/` : `/#proyecto-${p.slug}`);
+
+// Capturas que se recorren en la ventana del proyecto; la primera es la portada
+export const projectShots = (p: Project): Shot[] =>
+  p.gallery ?? (p.image ? [{ src: p.image, alt: `Captura de ${p.title}`, caption: '' }] : []);
 
 export const stack: { group: string; items: string[] }[] = [
   { group: 'Lenguajes', items: ['JavaScript', 'TypeScript', 'SQL'] },

@@ -40,7 +40,7 @@ const h2 = 'display text-[clamp(2.1rem,7vw,4rem)] leading-[0.95]';
       <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:grid-rows-2 lg:gap-6">
         {project.gallery.map((shot, i) => (
           <figure class:list={[i === 0 && 'col-span-2 lg:row-span-2']}>
-            <Shot {...shot} group={project.slug} />
+            <Shot {...shot} project={project.slug} index={i} />
             <figcaption class="cap mt-2 text-muted">{shot.caption}</figcaption>
           </figure>
         ))}

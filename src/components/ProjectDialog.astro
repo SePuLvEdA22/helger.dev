@@ -1,0 +1,129 @@
+---
+// Ventana emergente con las capturas y los enlaces de un proyecto.
+// La abre cualquier elemento con data-project="<slug>" (y data-shot opcional).
+import Icon from './Icon.astro';
+import { projects, projectHref, projectShots } from '../data/site';
+
+const data = Object.fromEntries(
+  projects.map((p) => [p.slug, {
+    title: p.title,
+    shots: projectShots(p),
+    links: { case: p.caseStudy ? projectHref(p) : '', demo: p.demoUrl ?? '', code: p.codeUrl },
+  }]),
+);
+export type ProjectData = (typeof data)[string];
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const control = 'inline-flex h-11 min-w-11 items-center justify-center gap-2 border border-line px-3 hover:border-ink';
+---
+
+<dialog
+  id="project-dialog"
+  aria-labelledby="project-dialog-title"
+  class="m-0 h-dvh max-h-none w-screen max-w-none border-line bg-bg text-ink sm:m-auto sm:h-fit sm:max-h-[94dvh] sm:w-[min(94vw,68rem)] sm:border"
+>
+  <div class="flex h-full flex-col sm:max-h-[94dvh]">
+    <div class="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
+      <div class="min-w-0">
+        <h2 id="project-dialog-title" class="display text-2xl leading-none sm:text-3xl"></h2>
+        <p data-pd-caption class="cap mt-1.5 text-muted" aria-live="polite"></p>
+      </div>
+      <div class="flex shrink-0 gap-2">
+        <button type="button" data-pd-size aria-pressed="false" class={`cap ${control} lg:hidden`}>Acercar</button>
+        <button type="button" data-pd-close aria-label="Cerrar" class={control}><Icon name="x" size={18} /></button>
+      </div>
+    </div>
+    <div data-pd-stage tabindex="0" role="group" aria-label="Captura" class="flex min-h-0 flex-1 overflow-auto p-2 sm:p-4">
+      <img data-pd-img alt="" width="1280" height="800" class="m-auto" />
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-line px-4 py-3">
+      <div class="flex flex-wrap items-center gap-6">
+        <a data-pd-case href="/" class="btn btn-primary min-h-[44px]">Ver el caso</a>
+        <a data-pd-demo href="/" {...ext} class="link">Ver demo</a>
+        <a data-pd-code href="/" {...ext} class="link">Ver código</a>
+      </div>
+      <div data-pd-nav class="flex gap-2">
+        <button type="button" data-pd-prev class={`cap ${control}`}><Icon name="arrow-right" size={16} class="rotate-180" /> Anterior</button>
+        <button type="button" data-pd-next class={`cap ${control}`}>Siguiente <Icon name="arrow-right" size={16} /></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="project-data" set:html={JSON.stringify(data)} />
+
+<style>
+  dialog::backdrop { background: rgb(8 26 26 / 0.7); }
+  [data-pd-img] { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  /* Alto conocido en la ventana de escritorio: cabecera y pie siempre visibles */
+  @media (min-width: 640px) {
+    [data-pd-img] { max-height: calc(94dvh - 12rem); }
+  }
+  /* Tamaño real: se recorre desplazando */
+  .actual [data-pd-img] { max-width: none; max-height: none; width: 1280px; height: 800px; }
+  [hidden] { display: none; }
+</style>
+
+<script>
+  import type { ProjectData } from './ProjectDialog.astro';
+
+  const projects: Record<string, ProjectData> = JSON.parse(document.getElementById('project-data')!.textContent!);
+  const dialog = document.querySelector<HTMLDialogElement>('#project-dialog')!;
+  const $ = <T extends HTMLElement>(name: string) => dialog.querySelector<T>(`[data-pd-${name}]`)!;
+  const img = $<HTMLImageElement>('img');
+  const stage = $('stage');
+  const size = $('size');
+  let shots: ProjectData['shots'] = [];
+  let index = 0;
+
+  const setActual = (on: boolean) => {
+    dialog.classList.toggle('actual', on);
+    size.setAttribute('aria-pressed', String(on));
+    size.textContent = on ? 'Ajustar' : 'Acercar';
+    if (on) stage.scrollTo((stage.scrollWidth - stage.clientWidth) / 2, 0);
+  };
+  const show = (i: number) => {
+    index = (i + shots.length) % shots.length;
+    const shot = shots[index];
+    setActual(false);
+    img.src = shot.src;
+    img.alt = shot.alt;
+    const count = shots.length > 1 ? `${index + 1} / ${shots.length}` : '';
+    $('caption').textContent = [shot.caption, count].filter(Boolean).join(' · ');
+  };
+  const open = (project: ProjectData, i: number) => {
+    shots = project.shots;
+    dialog.querySelector('h2')!.textContent = project.title;
+    $('nav').hidden = shots.length < 2;
+    for (const key of ['case', 'demo', 'code'] as const) {
+      const link = $<HTMLAnchorElement>(key);
+      const href = project.links[key];
+      // En la página del caso no hace falta enlazarla otra vez
+      link.hidden = !href || href === location.pathname;
+      if (href) link.href = href;
+    }
+    show(i);
+    dialog.showModal();
+  };
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-project]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const project = projects[a.dataset.project!];
+      // Ctrl/Cmd/Mayús + clic sigue abriendo el enlace en otra pestaña
+      if (!project?.shots.length || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      open(project, Number(a.dataset.shot ?? 0));
+    });
+  });
+  size.addEventListener('click', () => setActual(!dialog.classList.contains('actual')));
+  $('close').addEventListener('click', () => dialog.close());
+  $('prev').addEventListener('click', () => show(index - 1));
+  $('next').addEventListener('click', () => show(index + 1));
+  // Clic en el fondo, fuera de la ventana
+  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+  dialog.addEventListener('keydown', (e) => {
+    // Con la imagen acercada, las flechas la desplazan
+    if (shots.length < 2 || dialog.classList.contains('actual')) return;
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+</script>

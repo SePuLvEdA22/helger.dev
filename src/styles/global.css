@@ -224,6 +224,10 @@ p { text-wrap: pretty; }
 .shot { overflow: hidden; }
 .shot img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 .shot:hover img { transform: scale(1.02); }
+/* Toda la tarjeta abre la ventana del proyecto; los demás enlaces quedan encima */
+.card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.card-link:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.sheet .btn, .sheet .link { position: relative; z-index: 2; }
 
 /* Campos de formulario. 16px para que iOS no haga zoom al enfocar */
 .field {
