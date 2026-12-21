@@ -1,7 +1,9 @@
 ---
 import Section from './Section.astro';
+import Icon from './Icon.astro';
 import Ascii from './Ascii.astro';
-import { projects, site } from '../data/site';
+import Shot from './Shot.astro';
+import { projects, projectHref, site } from '../data/site';
 
 const [featured, ...rest] = projects;
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
@@ -10,7 +12,7 @@ const total = String(projects.length).padStart(2, '0');
 
 <Section id="proyectos" index="01" eyebrow="Proyectos" title="Cosas que he" accent="construido.">
   {/* Destacado: plano del flujo de datos */}
-  <article class="reveal sheet grid gap-10 p-5 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
+  <article id={`proyecto-${featured.slug}`} class="reveal sheet grid gap-10 p-5 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
     <div class="lg:col-span-5">
       <p class="cap flex justify-between text-muted">
         <span class="text-accent-ink">01 / {total} · Destacado</span>
@@ -33,7 +35,8 @@ const total = String(projects.length).padStart(2, '0');
         )}
       </dl>
 
-      <div class="mt-8 flex flex-wrap gap-6">
+      <div class="mt-8 flex flex-wrap items-center gap-6">
+        {featured.caseStudy && <a href={projectHref(featured)} class="btn btn-primary">Ver el caso <Icon name="arrow-right" size={16} /></a>}
         <a href={featured.codeUrl} {...ext} class="link">Ver código</a>
         {featured.demoUrl && <a href={featured.demoUrl} {...ext} class="link">Ver demo</a>}
       </div>
@@ -53,9 +56,7 @@ const total = String(projects.length).padStart(2, '0');
         <div class="grid grid-cols-2 gap-4 lg:grid-cols-3 lg:grid-rows-2 lg:gap-6">
           {featured.gallery.map((shot, i) => (
             <figure class:list={['group', i === 0 && 'col-span-2 lg:row-span-2']}>
-              <div class="duotone border border-line">
-                <img src={shot.src} alt={shot.alt} width="1280" height="800" loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover object-top" />
-              </div>
+              <Shot src={shot.src} alt={shot.alt} caption={shot.caption} group={featured.slug} />
               <figcaption class="cap mt-2 text-muted">{shot.caption}</figcaption>
             </figure>
           ))}
@@ -67,15 +68,13 @@ const total = String(projects.length).padStart(2, '0');
   {/* Resto */}
   <div class="mt-8 grid gap-8 md:grid-cols-2">
     {rest.map((p, i) => (
-      <article class="reveal group sheet flex flex-col p-5 sm:p-7" style={`--d: ${(i % 2) * 90}ms`}>
+      <article id={`proyecto-${p.slug}`} class="reveal group sheet flex flex-col p-5 sm:p-7" style={`--d: ${(i % 2) * 90}ms`}>
         <p class="cap mb-5 flex justify-between text-muted">
           <span><span class="text-accent-ink">{String(i + 2).padStart(2, '0')}</span> / {total}</span>
           <span>{p.tags[0]}</span>
         </p>
         {p.image ? (
-          <div class="duotone border border-line">
-            <img src={p.image} alt={`Captura de ${p.title}`} width="1280" height="800" loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover object-top" />
-          </div>
+          <Shot src={p.image} alt={`Captura de ${p.title}`} caption={p.title} group={p.slug} />
         ) : (
           <div class="flex aspect-[16/10] w-full items-center justify-center border border-line" aria-hidden="true">
             <Ascii name="phone" cols={26} rows={22} class="w-[34%]" />

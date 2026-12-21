@@ -21,7 +21,19 @@ export const site = {
 
 export type Shot = { src: string; alt: string; caption: string }; // 1280x800 en /public/projects/
 
+// Página propia del proyecto en /proyectos/<slug>/
+export type CaseStudy = {
+  role: string;
+  period: string;
+  problem: string[];
+  flowTitle: string;
+  flow: { title: string; text: string }[];
+  modules: { title: string; text: string }[];
+  result: string[];
+};
+
 export type Project = {
+  slug: string; // ancla en la portada y ruta de su página
   title: string;
   summary: string;
   description: string;
@@ -32,10 +44,12 @@ export type Project = {
   image?: string; // captura 1280x800 en /public/projects/
   gallery?: Shot[]; // capturas del destacado (la primera va en grande)
   status?: string;
+  caseStudy?: CaseStudy; // si existe, se genera su página
 };
 
 export const projects: Project[] = [
   {
+    slug: 'bodyfitgym',
     title: 'BodyFitGym',
     summary: 'Control de acceso y gestión integral para gimnasios.',
     description:
@@ -60,8 +74,34 @@ export const projects: Project[] = [
         caption: 'Acceso permitido',
       },
     ],
+    caseStudy: {
+      role: 'Desarrollo freelance',
+      period: 'Junio a septiembre de 2026',
+      problem: [
+        'Un gimnasio cobra membresías por un lado y controla la puerta por otro. Si las dos cosas no se hablan, alguien en recepción tiene que comprobar a mano quién está al día.',
+        'BodyFitGym une la administración y la entrada en una sola aplicación de escritorio, con los datos guardados en el propio equipo.',
+      ],
+      flowTitle: 'Del código a la puerta',
+      flow: [
+        { title: 'Código', text: 'El cliente escribe su código en el kiosco táctil de la entrada.' },
+        { title: 'Membresía', text: 'La app consulta en SQLite si la membresía está activa.' },
+        { title: 'Puerta', text: 'Si está al día, envía la orden por serial a un Arduino, que acciona el relé.' },
+        { title: 'Registro', text: 'El acceso queda guardado y aparece en el panel general.' },
+      ],
+      modules: [
+        { title: 'Clientes y pagos', text: 'Membresías y cobros en efectivo, tarjeta, Nequi y Daviplata.' },
+        { title: 'Inventario y métricas', text: 'Control de inventario y panel con ingresos, horas pico y planes más vendidos.' },
+        { title: 'Avisos por WhatsApp', text: 'Notificaciones automáticas para los clientes.' },
+        { title: 'Roles y auditoría', text: 'Permisos por usuario y registro de los cambios.' },
+      ],
+      result: [
+        'El sistema está en producción, conectado al hardware de la puerta.',
+        'Se actualiza solo, los errores llegan a Sentry y las pruebas corren con Vitest.',
+      ],
+    },
   },
   {
+    slug: 'serene-boutique',
     title: 'Serene Boutique',
     summary: 'E-commerce fullstack con dashboard.',
     description:
@@ -72,6 +112,7 @@ export const projects: Project[] = [
     image: '/projects/serene-boutique.jpg',
   },
   {
+    slug: 'rh-eventos',
     title: 'RH Eventos',
     summary: 'Landing para una empresa de eventos.',
     description:
@@ -82,6 +123,7 @@ export const projects: Project[] = [
     image: '/projects/rh-eventos.jpg',
   },
   {
+    slug: 'control-gastos',
     title: 'Control Gastos',
     summary: 'App móvil de finanzas personales.',
     description:
@@ -91,6 +133,7 @@ export const projects: Project[] = [
     image: '/projects/control-gastos.jpg',
   },
   {
+    slug: 'portfolio-xp',
     title: 'Portfolio XP',
     summary: 'Portafolio con estética de Windows XP.',
     description:
@@ -102,6 +145,9 @@ export const projects: Project[] = [
   },
 ];
 
+// Página propia si la tiene; si no, su tarjeta en la portada
+export const projectHref = (p: Project) => (p.caseStudy ? `/proyectos/${p.slug}/` : `/#proyecto-${p.slug}`);
+
 export const stack: { group: string; items: string[] }[] = [
   { group: 'Lenguajes', items: ['JavaScript', 'TypeScript', 'SQL'] },
   { group: 'Frontend', items: ['React', 'Next.js', 'Astro', 'Tailwind CSS'] },
@@ -111,14 +157,18 @@ export const stack: { group: string; items: string[] }[] = [
   { group: 'Hardware', items: ['Arduino', 'Comunicación serial', 'Biometría'] },
 ];
 
-export type Service = { title: string; text: string };
+// `project` es el slug del proyecto que sirve de ejemplo
+export type Service = { title: string; text: string; project: string };
 
 export const services: Service[] = [
-  { title: 'Sitios y landing pages', text: 'Rápidos, con SEO técnico y desplegados en tu cuenta.' },
-  { title: 'Apps de escritorio', text: 'Software instalable con base de datos local y actualizaciones automáticas.' },
-  { title: 'E-commerce y dashboards', text: 'Catálogo, carrito, autenticación y paneles con métricas.' },
-  { title: 'Hardware e IoT', text: 'Software que controla torniquetes, lectores y sensores en tiempo real.' },
+  { title: 'Sitios y landing pages', text: 'Rápidos, con SEO técnico y desplegados en tu cuenta.', project: 'rh-eventos' },
+  { title: 'Apps de escritorio', text: 'Software instalable con base de datos local y actualizaciones automáticas.', project: 'bodyfitgym' },
+  { title: 'E-commerce y dashboards', text: 'Catálogo, carrito, autenticación y paneles con métricas.', project: 'serene-boutique' },
+  { title: 'Hardware e IoT', text: 'Software que controla torniquetes, lectores y sensores en tiempo real.', project: 'bodyfitgym' },
 ];
+
+// Opciones de plazo del formulario de contacto
+export const deadlines: string[] = ['Lo antes posible', 'De 1 a 3 meses', 'Más de 3 meses', 'Aún no lo sé'];
 
 export const processSteps: string[] = [
   'Llamada corta para entender el problema. Recibes alcance, precio cerrado y plazo.',

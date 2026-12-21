@@ -2,15 +2,15 @@
 import Icon from './Icon.astro';
 
 const links = [
-  { href: '#proyectos', label: 'Proyectos', n: '01' },
-  { href: '#sobre-mi', label: 'Sobre mí', n: '02' },
-  { href: '#freelance', label: 'Freelance', n: '03' },
+  { href: '/#proyectos', label: 'Proyectos', n: '01' },
+  { href: '/#sobre-mi', label: 'Sobre mí', n: '02' },
+  { href: '/#freelance', label: 'Freelance', n: '03' },
 ];
 ---
 
 <header id="site-header" class="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-md">
   <div class="mx-auto flex h-16 max-w-page items-center justify-between gap-2 px-5 sm:px-8">
-    <a href="#inicio" class="whitespace-nowrap py-2 font-mono text-[0.8rem] font-semibold uppercase tracking-[0.22em] min-[380px]:text-sm">
+    <a href="/#inicio" class="whitespace-nowrap py-2 font-mono text-[0.8rem] font-semibold uppercase tracking-[0.22em] min-[380px]:text-sm">
       Helger<span class="text-accent">_</span>Santiago
     </a>
 
@@ -32,7 +32,7 @@ const links = [
         <Icon name="moon" size={18} class="theme-icon-moon" />
         <Icon name="sun" size={18} class="theme-icon-sun" />
       </button>
-      <a href="#contacto" class="btn btn-primary hidden min-h-[44px] px-4 text-xs md:inline-flex">
+      <a href="/#contacto" class="btn btn-primary hidden min-h-[44px] px-4 text-xs md:inline-flex">
         Contacto
       </a>
 
@@ -68,7 +68,7 @@ const links = [
         </li>
       ))}
       <li class="pt-5">
-        <a href="#contacto" class="btn btn-primary w-full justify-between">
+        <a href="/#contacto" class="btn btn-primary w-full justify-between">
           04 · Contacto <Icon name="arrow-right" size={16} />
         </a>
       </li>
@@ -122,7 +122,7 @@ const links = [
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
-      const id = '#' + e.target.id;
+      const id = '/#' + e.target.id;
       navLinks.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === id)));
     }
   }, { rootMargin: '-45% 0px -50% 0px' });

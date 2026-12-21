@@ -35,6 +35,7 @@
 
 /* ── Base ── */
 :root { color-scheme: light; }
+html:has(dialog[open]) { overflow: hidden; }
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4rem;
@@ -219,13 +220,21 @@ p { text-wrap: pretty; }
   text-decoration-thickness: 4px;
 }
 
-/* Capturas de proyectos en duotono de plano; color real al pasar el cursor */
-.duotone { overflow: hidden; }
-.duotone img {
-  filter: grayscale(1) sepia(0.45) hue-rotate(125deg) saturate(1.6) brightness(0.85) contrast(1.05);
-  transition: filter 0.4s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+/* Capturas de proyectos */
+.shot { overflow: hidden; }
+.shot img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.shot:hover img { transform: scale(1.02); }
+
+/* Campos de formulario. 16px para que iOS no haga zoom al enfocar */
+.field {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-muted);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: 1rem;
 }
-.group:hover .duotone img { filter: none; transform: scale(1.02); }
 
 }
 
@@ -262,7 +271,7 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
   .rise, .wipe, .blink { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .duotone img { transition: none; }
+  .shot img { transition: none; }
 }
 
 /* Icono del botón de tema: luna en claro, sol en oscuro */

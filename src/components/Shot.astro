@@ -1,0 +1,20 @@
+---
+// Captura 1280x800 que se amplía en el visor (Lightbox.astro).
+// Es un enlace a la imagen: sin JavaScript también se puede abrir.
+import Icon from './Icon.astro';
+
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  group: string; // las capturas del mismo grupo se recorren con anterior/siguiente
+}
+const { src, alt, caption, group } = Astro.props;
+---
+
+<a href={src} data-zoom={group} data-caption={caption} aria-label={`Ampliar captura: ${caption}`} class="shot relative block border border-line">
+  <img src={src} alt={alt} width="1280" height="800" loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover object-top" />
+  <span class="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center bg-ink text-bg" aria-hidden="true">
+    <Icon name="expand" size={14} />
+  </span>
+</a>
