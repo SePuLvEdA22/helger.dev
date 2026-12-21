@@ -1,6 +1,9 @@
 ---
 import Section from './Section.astro';
-import { services, processSteps, faqs } from '../data/site';
+import Icon from './Icon.astro';
+import { projects, projectHref, services, processSteps, faqs } from '../data/site';
+
+const examples = services.map((s) => projects.find((p) => p.slug === s.project));
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -23,13 +26,22 @@ const faqJsonLd = {
 >
   {/* Módulos: celdas que comparten borde */}
   <div class="reveal grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-    {services.map((s, i) => (
-      <div class="group bg-bg p-6 transition-colors hover:bg-surface">
+    {services.map((s, i) => {
+      const example = examples[i];
+      return (
+      <div class="flex flex-col bg-bg p-6 transition-colors hover:bg-surface">
         <p class="cap text-accent-ink">M-{String(i + 1).padStart(2, '0')}</p>
         <h3 class="display mt-6 text-3xl leading-[0.95]">{s.title}</h3>
         <p class="mt-3 text-muted">{s.text}</p>
+        <div class="mt-auto flex flex-col items-start gap-5 pt-6">
+          {example && <a href={projectHref(example)} class="link text-sm">Ejemplo: {example.title}</a>}
+          <a href="#contact-form" data-need={s.title} aria-label={`Pedir algo similar: ${s.title}`} class="btn btn-ghost min-h-[44px] px-4 text-xs">
+            Pedir algo similar <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
       </div>
-    ))}
+      );
+    })}
   </div>
 
   {/* Proceso: secuencia acotada */}

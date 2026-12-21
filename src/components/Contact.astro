@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import Ascii from './Ascii.astro';
+import ContactForm from './ContactForm.astro';
 import { site } from '../data/site';
 
 const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Hola Helger')}`;
@@ -8,10 +8,10 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
 <section id="contacto" class="section section-last">
-  <div class="mx-auto grid max-w-page gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:items-end">
+  <div class="mx-auto grid max-w-page gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:items-start">
     <div class="lg:col-span-7">
       <p class="reveal cap text-accent-ink"><span data-scramble>04 — Contacto</span></p>
-      <h2 class="reveal display mt-4 text-[clamp(3.6rem,15vw,8rem)] leading-[1.14]">
+      <h2 class="reveal display mt-4 text-[clamp(3rem,15vw,8rem)] leading-[1.14]">
         <span class="whitespace-nowrap"><span class="inv">¿</span>Hablamos?</span><br /><span class="text-accent">Escríbeme.</span>
       </h2>
       <p class="reveal mt-8 max-w-xl text-lg text-muted">
@@ -37,17 +37,6 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
       </ul>
     </div>
 
-    {/* Terminal */}
-    <div class="reveal sheet bg-surface lg:col-span-5" style="--d: 150ms">
-      <div class="cap flex items-center justify-between border-b border-line px-4 py-2.5 text-muted">
-        <span>~/helger — zsh</span>
-        <span class="flex gap-1.5" aria-hidden="true">
-          <span class="h-2 w-2 border border-line"></span><span class="h-2 w-2 border border-line"></span><span class="h-2 w-2 bg-accent"></span>
-        </span>
-      </div>
-      <div class="p-4 sm:p-6">
-        <Ascii name="terminal" cols={46} rows={7} />
-      </div>
-    </div>
+    <ContactForm class="lg:col-span-5" />
   </div>
 </section>

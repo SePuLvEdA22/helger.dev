@@ -1,0 +1,28 @@
+---
+// Captura que abre la ventana del proyecto (ProjectDialog.astro).
+// Es un enlace a la imagen: sin JavaScript también se puede abrir.
+import Icon from './Icon.astro';
+
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  project: string; // slug
+  index?: number; // posición en projectShots
+  class?: string;
+}
+const { src, alt, caption, project, index = 0, class: cls = '' } = Astro.props;
+---
+
+<a
+  href={src}
+  data-project={project}
+  data-shot={index}
+  aria-label={`Ampliar: ${caption || alt}`}
+  class={`shot relative z-[2] block border border-line ${cls}`}
+>
+  <img src={src} alt={alt} width="1280" height="800" loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover object-top" />
+  <span class="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center bg-ink text-bg" aria-hidden="true">
+    <Icon name="expand" size={14} />
+  </span>
+</a>

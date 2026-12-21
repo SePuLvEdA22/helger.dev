@@ -1,0 +1,75 @@
+---
+// Sin backend: arma el mensaje y lo abre en el correo del visitante.
+import Icon from './Icon.astro';
+import { deadlines, services, site } from '../data/site';
+
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const needs = [...services.map((s) => s.title), 'Oportunidad laboral', 'Otra cosa'];
+---
+
+<form
+  id="contact-form"
+  action={`mailto:${site.email}`}
+  data-email={site.email}
+  class={`reveal sheet scroll-mt-6 bg-surface p-5 sm:p-7 ${cls}`}
+  style="--d: 150ms"
+>
+  <div class="space-y-5">
+    <div>
+      <label for="need" class="cap mb-2 block">Qué necesitas</label>
+      <div class="relative">
+        <select id="need" name="subject" class="field field-select">
+          {needs.map((n) => <option>{n}</option>)}
+        </select>
+        <Icon name="chevron-down" size={18} class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-accent-ink" />
+      </div>
+    </div>
+    <div>
+      <label for="deadline" class="cap mb-2 block">Plazo</label>
+      <div class="relative">
+        <select id="deadline" name="plazo" class="field field-select">
+          {deadlines.map((d) => <option>{d}</option>)}
+        </select>
+        <Icon name="chevron-down" size={18} class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-accent-ink" />
+      </div>
+    </div>
+    <div>
+      <label for="message" class="cap mb-2 block">Mensaje</label>
+      <textarea id="message" name="body" rows="5" required maxlength="1200" class="field" placeholder="Cuéntame qué quieres resolver"></textarea>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary mt-6 w-full justify-between">
+    Abrir en mi correo <Icon name="arrow-right" size={16} />
+  </button>
+  <p class="mt-4 text-sm text-muted">Se abre tu correo con el mensaje escrito. Tú lo revisas y lo envías.</p>
+  <div data-fallback hidden class="mt-4 border-t border-line pt-4 text-sm">
+    <p>¿No se abrió? Copia el mensaje y envíalo a <span class="break-all font-medium">{site.email}</span>.</p>
+    <button type="button" data-copy="" aria-label="Copiar mensaje" class="btn btn-ghost mt-3 min-h-[44px] px-4 text-xs">
+      <Icon name="copy" size={14} /> <span data-copy-label aria-live="polite">Copiar</span>
+    </button>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+  const need = form.querySelector<HTMLSelectElement>('#need')!;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const deadline = form.querySelector<HTMLSelectElement>('#deadline')!.value;
+    const message = form.querySelector<HTMLTextAreaElement>('#message')!.value.trim();
+    const body = `Hola, Helger.\n\nNecesito: ${need.value}\nPlazo: ${deadline}\n\n${message}`;
+    const fallback = form.querySelector<HTMLElement>('[data-fallback]')!;
+    fallback.querySelector('[data-copy]')!.setAttribute('data-copy', body);
+    fallback.hidden = false;
+    // Los saltos de línea en mailto van como CRLF
+    const query = `subject=${encodeURIComponent(`Contacto desde tu web: ${need.value}`)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
+    window.location.href = `mailto:${form.dataset.email}?${query}`;
+  });
+
+  // "Pedir algo similar" deja elegido el servicio
+  document.querySelectorAll<HTMLElement>('[data-need]').forEach((a) => {
+    a.addEventListener('click', () => { need.value = a.dataset.need!; });
+  });
+</script>
