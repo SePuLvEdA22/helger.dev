@@ -46,6 +46,22 @@ const total = String(projects.length).padStart(2, '0');
         Huella → Arduino → app → torniquete. <span class="font-bold text-accent-ink">#</span> = paquete por serial.
       </p>
     </div>
+
+    {featured.gallery && (
+      <div class="min-w-0 lg:col-span-12">
+        <div class="dim mb-4"><span>Fig. 05 · Datos de demostración</span></div>
+        <div class="grid grid-cols-2 gap-4 lg:grid-cols-3 lg:grid-rows-2 lg:gap-6">
+          {featured.gallery.map((shot, i) => (
+            <figure class:list={['group', i === 0 && 'col-span-2 lg:row-span-2']}>
+              <div class="duotone border border-line">
+                <img src={shot.src} alt={shot.alt} width="1280" height="800" loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover object-top" />
+              </div>
+              <figcaption class="cap mt-2 text-muted">{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
   </article>
 
   {/* Resto */}

@@ -19,6 +19,8 @@ export const site = {
   availability: 'Abierto a proyectos freelance',
 };
 
+export type Shot = { src: string; alt: string; caption: string }; // 1280x800 en /public/projects/
+
 export type Project = {
   title: string;
   summary: string;
@@ -28,6 +30,7 @@ export type Project = {
   codeUrl: string;
   demoUrl?: string;
   image?: string; // captura 1280x800 en /public/projects/
+  gallery?: Shot[]; // capturas del destacado (la primera va en grande)
   status?: string;
 };
 
@@ -40,6 +43,23 @@ export const projects: Project[] = [
     tags: ['Electron', 'React', 'TypeScript', 'SQLite', 'Arduino'],
     codeUrl: 'https://github.com/SePuLvEdA22/software_gym',
     status: 'En producción con hardware real',
+    gallery: [
+      {
+        src: '/projects/bodyfitgym-panel.jpg',
+        alt: 'Panel general de BodyFitGym con clientes, ingresos, horas pico y accesos recientes',
+        caption: 'Panel general',
+      },
+      {
+        src: '/projects/bodyfitgym-kiosco.jpg',
+        alt: 'Kiosco táctil de BodyFitGym con teclado para ingresar el código de acceso',
+        caption: 'Kiosco de entrada',
+      },
+      {
+        src: '/projects/bodyfitgym-acceso.jpg',
+        alt: 'Pantalla de acceso permitido de BodyFitGym con estado de la membresía y rutina semanal',
+        caption: 'Acceso permitido',
+      },
+    ],
   },
   {
     title: 'Serene Boutique',
@@ -68,6 +88,7 @@ export const projects: Project[] = [
       'Expo Router y React Native con persistencia local, Secure Store, autenticación biométrica y estado con Zustand.',
     tags: ['React Native', 'Expo', 'Zustand'],
     codeUrl: 'https://github.com/SePuLvEdA22/control_gastos',
+    image: '/projects/control-gastos.jpg',
   },
   {
     title: 'Portfolio XP',
