@@ -239,6 +239,37 @@ p { text-wrap: pretty; }
   color: var(--color-ink);
   font-size: 1rem;
 }
+/* Desplegable: la flecha es un Icon aparte, separada del borde */
+.field-select {
+  appearance: none;
+  padding-right: 3rem;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.field-select:hover { border-color: var(--color-ink); }
+/* Lista abierta con el estilo del sitio; sin soporte, queda la del sistema */
+@supports (appearance: base-select) {
+  .field-select,
+  .field-select::picker(select) { appearance: base-select; }
+  .field-select { align-items: center; }
+  .field-select::picker-icon { display: none; }
+  .field-select::picker(select) {
+    margin-top: 4px;
+    padding: 0;
+    border: 1px solid var(--color-ink);
+    border-radius: 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .field-select option {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    align-items: center;
+  }
+  .field-select option + option { border-top: 1px solid var(--color-line); }
+  .field-select option:is(:hover, :focus-visible) { background: var(--color-ink); color: var(--color-bg); outline: none !important; }
+  .field-select option::checkmark { order: 1; margin-left: auto; color: var(--color-accent); }
+}
 
 }
 

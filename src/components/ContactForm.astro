@@ -18,15 +18,21 @@ const needs = [...services.map((s) => s.title), 'Oportunidad laboral', 'Otra cos
   <div class="space-y-5">
     <div>
       <label for="need" class="cap mb-2 block">Qué necesitas</label>
-      <select id="need" name="subject" class="field">
-        {needs.map((n) => <option>{n}</option>)}
-      </select>
+      <div class="relative">
+        <select id="need" name="subject" class="field field-select">
+          {needs.map((n) => <option>{n}</option>)}
+        </select>
+        <Icon name="chevron-down" size={18} class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-accent-ink" />
+      </div>
     </div>
     <div>
       <label for="deadline" class="cap mb-2 block">Plazo</label>
-      <select id="deadline" name="plazo" class="field">
-        {deadlines.map((d) => <option>{d}</option>)}
-      </select>
+      <div class="relative">
+        <select id="deadline" name="plazo" class="field field-select">
+          {deadlines.map((d) => <option>{d}</option>)}
+        </select>
+        <Icon name="chevron-down" size={18} class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-accent-ink" />
+      </div>
     </div>
     <div>
       <label for="message" class="cap mb-2 block">Mensaje</label>
