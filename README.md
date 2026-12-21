@@ -1,96 +1,124 @@
-# DevCore — Portafolio personal (Astro 100% estático)
+# helger.dev: portafolio personal
 
-Portafolio de **Helger Santiago** — Software Developer y estudiante de Ingeniería de Software
-(Cúcuta, Colombia). Construido con **Astro + TypeScript + Tailwind CSS**, sin backend ni base de
-datos. Diseño basado en `stitch_minimalist_developer_web_portfolio` (sistema "Obsidian Engineering":
-dark mode por defecto, acentos esmeralda/cian/índigo, bento grid, terminal JSON).
+Portafolio de **Helger Santiago**, Software Developer y estudiante de Ingeniería de Software
+(Cúcuta, Colombia). Es un sitio de una sola página, 100 % estático, sin backend ni base de datos.
+
+**En línea:** [helger-dev.vercel.app](https://helger-dev.vercel.app)
+
+El diseño es un **"plano de software"**: retícula de dibujo técnico, láminas con cruces de registro,
+cotas, rótulos en monoespaciada y animaciones ASCII. La paleta es teal profundo, crema y naranja.
 
 ## Stack
 
-- [Astro](https://astro.build) (output `static`) + TypeScript
-- Tailwind CSS v4 vía plugin oficial `@tailwindcss/vite` (tokens del diseño en `src/styles/global.css`
-  con `@theme`; `@astrojs/tailwind` está deprecado y no soporta Astro 7)
-- Sin frameworks de UI (cero React/Vue). Iconos SVG inline estilo Lucide, sin imágenes de stock
-- Tipografías self-hosted con Fontsource variable: `Space Grotesk` (display), `Inter Tight` (body),
-  `JetBrains Mono` (mono). Sin Google Fonts = sin trackers ni FOUT externo
-- Animación con `motion` (vanilla JS): entrada del Hero con stagger, barra de progreso de scroll
-  y reveal on scroll. Respeta `prefers-reduced-motion` y funciona sin JS (fallback `noscript`)
-- Dark mode por defecto con toggle a light mode (persistido en `localStorage`)
+- [Astro 7](https://astro.build) (`output: 'static'`) y TypeScript, sin frameworks de UI
+- Tailwind CSS v4 con el plugin oficial `@tailwindcss/vite`. No hay `tailwind.config`: los tokens
+  están en `@theme`, dentro de `src/styles/global.css`
+- Tipografías self-hosted con Fontsource: **Oswald** (titulares), **Inter** (texto) y
+  **JetBrains Mono** (rótulos y ASCII)
+- `@astrojs/sitemap` para el sitemap
+- Animaciones propias con CSS y TypeScript, sin librerías externas
+- Iconos SVG inline en `Icon.astro`
 
 ## Estructura
 
 ```
-portfolio/
-├── astro.config.mjs        # output: 'static'
-├── src/
-│   ├── data/site.ts        # ★ PERSONALIZA AQUÍ: enlaces, email, proyectos, skills, servicios, proceso, FAQ
-│   ├── utils/accent.ts     # tokens de acento compartidos (primary/secondary/tertiary)
-│   ├── layouts/BaseLayout.astro
-│   ├── components/         # Header, Hero, Services, About, Projects, Skills, Faq, Contact, Footer, Icon
-│   ├── pages/index.astro   # Hero + Servicios + Proyectos + Sobre mí + Habilidades + FAQ + Contacto
-│   └── styles/global.css   # tokens @theme, base, scrollbar, reveal-on-scroll, light mode
-└── public/favicon.svg
+helger.dev/
+├── astro.config.mjs          # salida estática, URL del sitio, sitemap y Tailwind
+├── public/
+│   ├── favicon.svg
+│   ├── og-image.png          # imagen al compartir (1200x630)
+│   ├── robots.txt
+│   └── projects/             # capturas de proyectos (1280x800)
+└── src/
+    ├── data/site.ts          # ★ datos, proyectos, stack, servicios, proceso y FAQ
+    ├── pages/index.astro     # orden de las secciones, título y descripción SEO
+    ├── layouts/BaseLayout.astro  # <head>, metadatos, tema y reveal al hacer scroll
+    ├── components/
+    │   ├── Header.astro      # navegación y menú móvil
+    │   ├── Hero.astro        # #inicio
+    │   ├── Projects.astro    # #proyectos (01)
+    │   ├── About.astro       # #sobre-mi (02), con la lista de materiales (stack)
+    │   ├── Freelance.astro   # #freelance (03): servicios, proceso y FAQ
+    │   ├── Contact.astro     # #contacto (04)
+    │   ├── Footer.astro      # cajetín del plano
+    │   ├── Section.astro     # encabezado común de las secciones 01 a 03
+    │   ├── Ascii.astro       # lienzo de una animación ASCII
+    │   └── Icon.astro        # iconos SVG
+    ├── scripts/ascii.ts      # motor de animaciones ASCII y texto que se decodifica
+    └── styles/global.css     # tokens, tema claro y oscuro, y clases del plano
 ```
 
-## Instalación y desarrollo
+## Desarrollo
 
-Requisitos: Node.js 18+ y npm.
+Requisitos: Node.js 22.12 o superior y npm.
 
 ```bash
-cd portfolio
+git clone https://github.com/SePuLvEdA22/helger.dev.git
+cd helger.dev
 npm install
 npm run dev      # http://localhost:4321
 ```
 
-Otros scripts:
-
-```bash
-npm run build    # genera ./dist (estático puro)
-npm run preview  # sirve ./dist en local para verificar
-npm run check    # chequeo de tipos Astro + TypeScript
-```
+| Comando           | Qué hace                                   |
+| ----------------- | ------------------------------------------ |
+| `npm run dev`     | Servidor de desarrollo                     |
+| `npm run build`   | Genera el sitio estático en `dist/`        |
+| `npm run preview` | Sirve `dist/` en local para verificarlo    |
+| `npm run check`   | Revisa los tipos de Astro y TypeScript     |
 
 ## Personalizar
 
-1. **Contacto:** edita `src/data/site.ts` → `github`, `linkedin` (actualmente `#`), `email`.
-2. **Proyectos:** edita el arreglo `projects` en el mismo archivo. Actualmente hay 5 proyectos reales
-   (BodyFitGym destacado + RH Eventos, Control Gastos, Serene Boutique y Portfolio XP).
-   Cada uno define `icon` (nombre de `Icon`), `kickerColor` y `demoUrl` opcional.
-3. **Skills:** edita el arreglo `skills` si cambia tu stack.
-4. **Servicios / Proceso / FAQ:** edita `services`, `processSteps` y `faqs` en el mismo archivo.
-   Los plazos y precios de las respuestas son orientativos — ajústalos a tu realidad.
+Casi todo el contenido está en `src/data/site.ts`:
 
-## Deploy
+- **`site`**: nombre, rol, introducción, ubicación, disponibilidad y contacto. Si `linkedin` o `cvUrl`
+  están vacíos, sus enlaces no se muestran. El CV va en `public/`.
+- **`projects`**: el primero de la lista es el destacado. En los demás, `image` es opcional
+  (captura de 1280x800 en `public/projects/`); sin ella se muestra una animación ASCII de un teléfono.
+  `demoUrl` también es opcional.
+- **`stack`**, **`services`**, **`processSteps`** y **`faqs`**: tecnologías, servicios, pasos de trabajo
+  y preguntas frecuentes.
 
-El proyecto es estático puro (`dist/`), sin adaptador ni variables de entorno.
+Hay contenido que se edita en otros archivos:
 
-### Vercel (recomendado, cero config)
+- El titular está en `Hero.astro` y la biografía en `About.astro`.
+- El diagrama del proyecto destacado (`gymPlan`) describe a BodyFitGym. Si cambias el destacado, cambia
+  también el diagrama y su leyenda en `Projects.astro`.
+- Si conectas un dominio propio, actualiza la URL en `src/data/site.ts`, `astro.config.mjs` y
+  `public/robots.txt`.
 
-1. Sube el repo a GitHub.
-2. En Vercel: **Add New → Project → Import** el repo.
-3. Vercel detecta Astro automáticamente:
-   - Framework Preset: `Astro`
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-4. Deploy. Cada push a `main` redespliega solo.
+### Colores y tema
 
-O por CLI:
+Los colores se definen en `src/styles/global.css`: los del tema claro en `@theme` y los del oscuro en
+`:root[data-theme='dark']`. El sitio sigue la preferencia del sistema hasta que el visitante usa el
+botón de tema; su elección se guarda en `localStorage`.
 
-```bash
-npm i -g vercel
-vercel --prod
+### Animaciones ASCII
+
+Las animaciones disponibles son `stack`, `systemPlan`, `gymPlan`, `radar`, `phone` y `terminal`. Se
+usan así:
+
+```astro
+<Ascii name="radar" cols={41} rows={21} />
 ```
 
-### Netlify
+`cols` y `rows` deben coincidir con el tamaño de la animación en `src/scripts/ascii.ts`. Para crear una
+nueva, agrégala a `registry` en ese archivo y a los nombres permitidos en `Ascii.astro`.
 
-1. **Add new site → Import an existing project** desde GitHub.
-2. Build settings:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-3. Deploy. (Alternativa: arrastra la carpeta `dist/` a [app.netlify.com/drop](https://app.netlify.com/drop).)
+Cada animación se pinta como fotograma estático durante el build y solo se mueve mientras está visible.
 
-## Notas
+## Accesibilidad
 
-- Las secciones usan `scroll-mt-24` para que el header fijo no tape los anclajes (`#inicio`,
-  `#sobre-mi`, `#proyectos`, `#habilidades`, `#contacto`).
-- Se respeta `prefers-reduced-motion` (desactiva el reveal y el scroll suave).
+- Con `prefers-reduced-motion`, las animaciones ASCII quedan en un fotograma fijo y se desactivan las
+  entradas, el reveal y el scroll suave.
+- Sin JavaScript, el contenido se ve completo.
+- Hay un enlace para saltar al contenido y foco visible al navegar con teclado.
+
+## Ramas y deploy
+
+Los cambios salen en ramas propias hacia `dev`, y `dev` se publica con un pull request a `main`.
+
+El resultado de `npm run build` es estático (`dist/`), sin adaptador ni variables de entorno. Para
+desplegarlo en Vercel o Netlify basta con importar el repositorio y usar:
+
+- Comando de build: `npm run build`
+- Directorio de salida: `dist`
