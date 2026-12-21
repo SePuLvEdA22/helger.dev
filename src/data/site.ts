@@ -15,7 +15,7 @@ export const site = {
   githubHandle: 'SePuLvEdA22',
   linkedin: 'https://www.linkedin.com/in/helger-santiago-a519b9207/', // Vacío = se oculta.
   email: 'hj.santiago.sepulveda@gmail.com',
-  cvUrl: '', // PENDIENTE: /cv-helger-santiago.pdf en /public. Vacío = se oculta.
+  cvUrl: '/cv-helger-santiago.pdf', // Archivo en /public. Vacío = se oculta.
   availability: 'Abierto a proyectos freelance',
 };
 
